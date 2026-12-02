@@ -1,0 +1,31 @@
+<!-- Shared component: the same provider selector and links appear on both pages. -->
+<aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-type">CAPITAL<span>COMMUNITY PRINT</span></span></a>
+  <div class="sidebar-scroll"><section class="sidebar-section"><h2 class="sidebar-label">WORKSPACE</h2>
+    <nav class="side-links" aria-label="Main pages">
+      <a class="side-link" href="index.html" data-nav="requests"><span class="nav-glyph">▦</span> Overview</a>
+      <a class="side-link" href="requestSubmission.html" data-nav="submit"><span class="nav-glyph">✚</span> New request</a>
+    </nav></section>
+</div><div class="sidebar-spacer"></div>
+  <div class="sidebar-bottom"><p class="eyebrow">BUILT FOR WHAT MATTERS</p><p>Small teams.<br>Big community impact.</p>
+    <div class="decorative-line"></div><span class="sidebar-version">BACT7602 · Educational demonstration</span></div>
+</aside>
+<header class="topbar"><div class="topbar-start">
+  <button class="menu-toggle icon-button" id="menu-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation" type="button">☰</button>
+  <span class="topbar-title">PRINT STUDIO <span class="topbar-slash">/</span> <strong id="topbar-section">Overview</strong></span></div>
+  <div class="topbar-actions"><span class="connection-pill" id="connection-indicator"><span class="live-dot" aria-hidden="true"></span><span id="connection-text">Checking API</span></span>
+  <details class="settings-menu" id="settings-menu"><summary class="settings-trigger" aria-label="API settings"><span class="settings-avatar">✳</span><span class="settings-name">API settings</span><span aria-hidden="true">⌄</span></summary>
+  <div class="settings-popover glass"><span class="eyebrow">CONNECTION</span>
+    <label>Environment <span class="select-wrap"><select id="api-environment-select" aria-label="API environment">
+      <option value="local">💻 Local Express</option>
+      <option value="cloud">☁️ Cloudflare Worker</option>
+      <option value="azure">🔷 Azure App Service</option>
+    </select></span></label>
+    <p class="popover-note" id="api-environment-note">Each host uses its own API and database. Selecting another provider opens that site.</p>
+  </div></details></div></header>
+<dialog id="mobile-menu" class="mobile-menu-dialog" aria-label="Mobile navigation">
+  <div class="mobile-menu-header"><span class="brand-mark">✳</span><strong>MENU</strong><button id="close-mobile-menu" type="button" class="icon-button" aria-label="Close menu">✕</button></div>
+  <div class="mobile-menu-scroll"><nav aria-label="Mobile pages"><a href="index.html">▦ &nbsp; Overview</a>
+  <a href="requestSubmission.html">✚ &nbsp; New request</a></nav></div>
+  <p class="mobile-menu-footer">Capital Community Print · Wellington, Aotearoa NZ</p>
+</dialog>

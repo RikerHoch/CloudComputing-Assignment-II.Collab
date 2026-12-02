@@ -1,0 +1,79 @@
+name: PrintPortal Azure Node — OIDC deployment
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        required: true
+        type: choice
+        description: Deploy to this configured GitHub environment
+        options: [azure-test, azure-prod]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: printportal-azure-${{ inputs.target }}
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    env:
+      AZURE_WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      PUBLIC_CLOUDFLARE_SITE_URL: ${{ vars.PUBLIC_CLOUDFLARE_SITE_URL }}
+      PUBLIC_CLOUDFLARE_API_URL: ${{ vars.PUBLIC_CLOUDFLARE_API_URL }}
+      PUBLIC_AZURE_SITE_URL: ${{ vars.PUBLIC_AZURE_SITE_URL }}
+      PUBLIC_DEPLOYMENT_MODE: azure
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Require target information
+        run: |
+          test -n "$AZURE_WEBAPP_NAME" && test -n "$PUBLIC_AZURE_SITE_URL"
+          test -n "$PUBLIC_CLOUDFLARE_SITE_URL" && test -n "$PUBLIC_CLOUDFLARE_API_URL"
+      - run: npm ci
+      - run: npm test
+      - run: npm run config:ci
+      - name: Login to Azure without stored publishing credentials
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Optionally provision Bicep app and monitoring (requires NZ quota)
+        if: ${{ vars.APPLY_INFRA == 'true' }}
+        run: |
+          test -n "$AZURE_RESOURCE_GROUP"
+          param=$([ "${{ inputs.target }}" = azure-prod ] && echo prod || echo dev)
+          az deployment group create \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --parameters "infra/parameters/$param.bicepparam" \
+            --parameters appName="$AZURE_WEBAPP_NAME"
+      - name: Package Express API, SQLite-free runtime and frontend
+        run: |
+          mkdir -p staging/ProjectImplementationPrintPortal/API
+          cp package.json package-lock.json staging/
+          cp -R ProjectImplementationPrintPortal/Frontend staging/ProjectImplementationPrintPortal/
+          cp ProjectImplementationPrintPortal/API/server.js staging/ProjectImplementationPrintPortal/API/
+          cp -R ProjectImplementationPrintPortal/API/SRC staging/ProjectImplementationPrintPortal/API/
+          cp -R ProjectImplementationPrintPortal/API/Scripts staging/ProjectImplementationPrintPortal/API/
+          cp -R ProjectImplementationPrintPortal/API/certs staging/ProjectImplementationPrintPortal/API/
+          cd staging
+          npm ci --omit=dev --no-audit --no-fund
+      - name: Deploy Node app via OIDC identity
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          package: ./staging
+      - name: Verify health and expected frontend version
+        run: |
+          SITE=$(node -e "const c=require('./ProjectImplementationPrintPortal/Frontend/Public/Assets/JSON/public-config.json');process.stdout.write(c.azureSite)")
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --max-time 10 "$SITE/api/health" | grep -q '"status":"ok"'; then break; fi
+            sleep 10
+          done
+          curl --fail --silent --max-time 15 "$SITE/api/health" | grep -q '"status":"ok"'
+          curl --fail --silent --max-time 15 "$SITE/Assets/JS/App.js?ci=${{ github.sha }}" | grep -q 'lecturer contract'

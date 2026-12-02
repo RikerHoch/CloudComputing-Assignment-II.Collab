@@ -1,0 +1,25 @@
+{
+  "name": "printportal-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capital Community Print: lecturer-style minimal request API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node ProjectImplementationPrintPortal/API/server.js",
+    "start:dev": "npm run config:local && npm run build:assets && node --env-file-if-exists=ProjectImplementationPrintPortal/API/dev.env scripts/start-local.cjs",
+    "migrate": "node --env-file-if-exists=ProjectImplementationPrintPortal/API/dev.env ProjectImplementationPrintPortal/API/Scripts/migrate.js",
+    "test": "npm run build:assets && node --test ProjectImplementationPrintPortal/API/Test/*.test.js ProjectImplementationPrintPortal/Frontend/Test/Unit/*.test.js",
+    "config:local": "node scripts/generate-public-config.cjs",
+    "config:ci": "node scripts/generate-public-config.cjs --ci",
+    "build:assets": "node scripts/build-assets.cjs",
+    "start:cloud-dev": "node --env-file-if-exists=ProjectImplementationPrintPortal/API/dev.env scripts/start-cloud-dev.cjs"
+  },
+  "dependencies": {
+    "@azure/identity": "4.14.1",
+    "express": "5.3.0",
+    "pg": "8.23.1"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

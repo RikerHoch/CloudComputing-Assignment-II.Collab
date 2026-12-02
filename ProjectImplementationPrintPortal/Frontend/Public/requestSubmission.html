@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-NZ"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d22">
+<meta name="description" content="Capital Community Print — submit and complete simple printing requests.">
+<link rel="icon" href="./Assets/Images/riker.webp" type="image/webp">
+<link rel="modulepreload" href="./Assets/JS/api-config.js" />
+    <link rel="stylesheet" href="./Assets/CSS/Stylesheet.min.css?v=e23996225ed7">
+<title>New request · Capital Community Print</title>
+</head>
+<body data-page="submit"><a class="skip-link" href="#main-content">Skip to content</a>
+<!-- PRINTPORTAL_NAV_START -->
+<div id="site-nav">
+<!-- Shared component: the same provider selector and links appear on both pages. -->
+<aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-type">CAPITAL<span>COMMUNITY PRINT</span></span></a>
+  <div class="sidebar-scroll"><section class="sidebar-section"><h2 class="sidebar-label">WORKSPACE</h2>
+    <nav class="side-links" aria-label="Main pages">
+      <a class="side-link" href="index.html" data-nav="requests"><span class="nav-glyph">▦</span> Overview</a>
+      <a class="side-link" href="requestSubmission.html" data-nav="submit"><span class="nav-glyph">✚</span> New request</a>
+    </nav></section>
+</div><div class="sidebar-spacer"></div>
+  <div class="sidebar-bottom"><p class="eyebrow">BUILT FOR WHAT MATTERS</p><p>Small teams.<br>Big community impact.</p>
+    <div class="decorative-line"></div><span class="sidebar-version">BACT7602 · Educational demonstration</span></div>
+</aside>
+<header class="topbar"><div class="topbar-start">
+  <button class="menu-toggle icon-button" id="menu-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation" type="button">☰</button>
+  <span class="topbar-title">PRINT STUDIO <span class="topbar-slash">/</span> <strong id="topbar-section">Overview</strong></span></div>
+  <div class="topbar-actions"><span class="connection-pill" id="connection-indicator"><span class="live-dot" aria-hidden="true"></span><span id="connection-text">Checking API</span></span>
+  <details class="settings-menu" id="settings-menu"><summary class="settings-trigger" aria-label="API settings"><span class="settings-avatar">✳</span><span class="settings-name">API settings</span><span aria-hidden="true">⌄</span></summary>
+  <div class="settings-popover glass"><span class="eyebrow">CONNECTION</span>
+    <label>Environment <span class="select-wrap"><select id="api-environment-select" aria-label="API environment">
+      <option value="local">💻 Local Express</option>
+      <option value="cloud">☁️ Cloudflare Worker</option>
+      <option value="azure">🔷 Azure App Service</option>
+    </select></span></label>
+    <p class="popover-note" id="api-environment-note">Each host uses its own API and database. Selecting another provider opens that site.</p>
+  </div></details></div></header>
+<dialog id="mobile-menu" class="mobile-menu-dialog" aria-label="Mobile navigation">
+  <div class="mobile-menu-header"><span class="brand-mark">✳</span><strong>MENU</strong><button id="close-mobile-menu" type="button" class="icon-button" aria-label="Close menu">✕</button></div>
+  <div class="mobile-menu-scroll"><nav aria-label="Mobile pages"><a href="index.html">▦ &nbsp; Overview</a>
+  <a href="requestSubmission.html">✚ &nbsp; New request</a></nav></div>
+  <p class="mobile-menu-footer">Capital Community Print · Wellington, Aotearoa NZ</p>
+</dialog>
+</div>
+<!-- PRINTPORTAL_NAV_END --><div class="workspace"><main class="container" id="main-content">
+<div class="message" id="message" role="status" aria-live="polite" hidden></div>
+<a href="index.html" class="back-link">← Back to requests</a>
+<div class="page-heading"><div><span class="eyebrow">LET'S MAKE SOMETHING</span>
+<h1>Bring your idea <span class="gradient-text">to print.</span></h1>
+<p class="lead">Just two details. Your printing request will appear as Pending.</p></div></div>
+<div class="submit-layout"><section class="glass form-card"><div class="form-card-header"><span class="step-icon">01</span><div><h2>New print request</h2>
+<p>Follow the lecturer's simple description + quantity contract.</p></div></div>
+<form id="request-form" class="stack">
+<label for="description">What do you need printed?<small>Describe posters, flyers or booklets (1–200 characters).</small></label>
+<textarea id="description" name="description" required maxlength="200" rows="5" placeholder="e.g. 50 A4 posters for a community fundraiser"></textarea>
+<label for="quantity">Quantity<small>Positive whole number of items.</small></label>
+<input id="quantity" name="quantity" type="number" required min="1" max="2147483647" step="1" value="50" inputmode="numeric">
+<button id="submit-button" class="button button-primary form-submit" type="submit">Send print request ↗</button>
+<p class="form-note u-muted">No priority, staff assignment or customer account required in this simplified demonstration.</p>
+</form></section><aside class="submit-aside u-stack"><div class="aside-feature glass"><div class="feature-symbol" aria-hidden="true">✺</div>
+<span class="eyebrow">MADE FOR COMMUNITIES</span><h2>Small details.<br><em>Big impact.</em></h2>
+<p>A single request is saved in the currently selected provider's database. View and complete it from the dashboard.</p>
+<div class="sample-ticket"><span>PRINT ORDER</span><strong>GOOD IDEAS<br>LOOK GOOD.</strong><small>WELLINGTON, NZ</small></div></div></aside></div>
+</main><!-- PRINTPORTAL_FOOTER_START -->
+<footer id="site-footer" class="site-footer">
+<!-- Shared footer fragment injected into both portal pages. -->
+<div class="footer-inner">
+  <div>
+    <strong class="footer-brand">✳ CAPITAL COMMUNITY PRINT</strong>
+    <p>Making room for ideas, one print job at a time.</p>
+  </div>
+  <div class="footer-right"><span>Wellington, Aotearoa NZ</span><span class="footer-separator">·</span><span>© 2026</span><span class="footer-separator">·</span><span>Educational demo · synthetic accounts</span></div>
+</div>
+</footer>
+<!-- PRINTPORTAL_FOOTER_END --></div>
+<script type="module" src="./Assets/JS/App.js?v=4e6a26d76614"></script></body></html>
